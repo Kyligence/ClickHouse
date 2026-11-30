@@ -274,6 +274,7 @@ public:
     void setStrictness(JoinStrictness strictness) { table_join.strictness = strictness; }
     void setColumnsFromJoinedTable(NamesAndTypesList columns_from_joined_table_) {columns_from_joined_table = columns_from_joined_table_;}
     const SizeLimits & sizeLimits() const { return size_limits; }
+    void setSizeLimits(const SizeLimits & limits) { size_limits = limits; }
     size_t getMaxMemoryUsage() const;
 
     VolumePtr getGlobalTemporaryVolume() { return tmp_volume; }

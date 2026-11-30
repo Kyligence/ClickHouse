@@ -447,7 +447,12 @@ bool HashJoin::empty() const
 
 bool HashJoin::alwaysReturnsEmptySet() const
 {
-    return isInnerOrRight(getKind()) && data->empty;
+    /// A left semi join keeps only the left rows with a match, so it is empty for an
+    /// empty right side as well.
+    const bool empty_for_empty_right =
+        isInnerOrRight(getKind())
+        || (isLeft(getKind()) && getStrictness() == JoinStrictness::Semi);
+    return empty_for_empty_right && data->empty;
 }
 
 size_t HashJoin::getTotalRowCount() const

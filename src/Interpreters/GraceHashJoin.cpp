@@ -468,7 +468,9 @@ size_t GraceHashJoin::getTotalByteCount() const
 
 bool GraceHashJoin::alwaysReturnsEmptySet() const
 {
-    if (!isInnerOrRight(table_join->kind()))
+    /// A left semi join also returns nothing when the right side is empty.
+    if (!isInnerOrRight(table_join->kind())
+        && !(isLeft(table_join->kind()) && table_join->strictness() == JoinStrictness::Semi))
         return false;
 
     bool file_buckets_are_empty = [this]()
