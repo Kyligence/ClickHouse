@@ -287,6 +287,14 @@ public:
 
     const std::vector<JoinAlgorithm> & getEnabledJoinAlgorithms() const { return join_algorithms; }
 
+    /// Mark an algorithm as enabled for this join, e.g. when the planner selects it for a single join
+    /// instead of enabling it globally via the `join_algorithm` setting.
+    void enableJoinAlgorithm(JoinAlgorithm val)
+    {
+        if (!isEnabledAlgorithm(val))
+            join_algorithms.push_back(val);
+    }
+
     static bool isEnabledAlgorithm(const std::vector<JoinAlgorithm> & join_algorithms, JoinAlgorithm val);
 
     bool isEnabledAlgorithm(JoinAlgorithm val) const
